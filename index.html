@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaves and Miles | Travel Films</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0e0e0e;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* SCROLL PROGRESS BAR */
+#progressBar{
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  background:#00ffcc;
+  width:0%;
+  z-index:9999;
+}
+
+/* LOADER */
+#loader{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:10000;
+  animation:fadeOut 1s ease 2.5s forwards;
+}
+
+#loader h1{
+  font-family:'Playfair Display';
+  font-size:42px;
+  letter-spacing:4px;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{opacity:0.4}
+  50%{opacity:1}
+  100%{opacity:0.4}
+}
+
+@keyframes fadeOut{
+  to{opacity:0; visibility:hidden;}
+}
+
+/* NAVIGATION */
+nav{
+  position:fixed;
+  width:100%;
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  z-index:999;
+}
+
+nav .logo{
+  font-weight:600;
+  letter-spacing:2px;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:30px;
+  font-size:14px;
+  letter-spacing:2px;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#00ffcc;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover fixed;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1{
+  font-family:'Playfair Display';
+  font-size:70px;
+  letter-spacing:6px;
+  animation:fadeUp 1.5s ease forwards;
+}
+
+.hero p{
+  margin-top:20px;
+  font-size:18px;
+  opacity:0;
+  animation:fadeUp 1.5s ease 0.5s forwards;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* SECTION */
+.section{
+  padding:120px 80px;
+  text-align:center;
+}
+
+.section h2{
+  font-size:38px;
+  margin-bottom:60px;
+  font-family:'Playfair Display';
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:12px;
+  transition:0.5s;
+}
+
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* YOUTUBE */
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+  gap:40px;
+}
+
+.video-grid iframe{
+  width:100%;
+  height:250px;
+  border-radius:12px;
+}
+
+.subscribe-btn{
+  display:inline-block;
+  margin-top:40px;
+  padding:14px 32px;
+  background:red;
+  color:white;
+  text-decoration:none;
+  border-radius:40px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.subscribe-btn:hover{
+  background:#cc0000;
+  transform:scale(1.05);
+}
+
+/* INSTAGRAM */
+.insta-btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:12px 30px;
+  background:#e1306c;
+  color:white;
+  text-decoration:none;
+  border-radius:30px;
+  transition:0.3s;
+}
+
+.insta-btn:hover{
+  transform:scale(1.05);
+}
+
+/* REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+footer{
+  padding:60px;
+  text-align:center;
+  background:#111;
+  font-size:14px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{
+    padding:20px;
+  }
+  .hero h1{
+    font-size:40px;
+  }
+  .section{
+    padding:80px 20px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="progressBar"></div>
+<div id="loader"><h1>Leaves & Miles</h1></div>
+
+<nav>
+  <div class="logo">LEAVES & MILES</div>
+  <div>
+    <a href="#work">WORK</a>
+    <a href="#youtube">YOUTUBE</a>
+    <a href="#instagram">INSTAGRAM</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Leaves and Miles</h1>
+  <p>Cinematic Travel Stories from India & Beyond</p>
+</section>
+
+<section id="work" class="section">
+  <h2 class="reveal">Captured Locations</h2>
+  <div class="gallery reveal">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+    <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7">
+    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1">
+  </div>
+</section>
+
+<section id="youtube" class="section">
+  <h2 class="reveal">Latest Films</h2>
+  <div class="video-grid reveal">
+    <!-- Auto Channel Upload Playlist -->
+    <iframe src="https://www.youtube.com/embed?listType=user_uploads&list=@Leavesandmiles"></iframe>
+  </div>
+
+  <a href="https://www.youtube.com/@Leavesandmiles?sub_confirmation=1"
+     target="_blank"
+     class="subscribe-btn">
+     ▶ Subscribe on YouTube
+  </a>
+</section>
+
+<section id="instagram" class="section">
+  <h2 class="reveal">Instagram Moments</h2>
+  <a href="https://www.instagram.com/leaves.and.miles/"
+     target="_blank"
+     class="insta-btn">
+     Follow @leaves.and.miles
+  </a>
+</section>
+
+<footer>
+  © 2026 Leaves and Miles | Travel with honesty 🌿
+</footer>
+
+<script>
+
+/* SCROLL PROGRESS */
+window.onscroll = function(){
+  let winScroll = document.documentElement.scrollTop;
+  let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  let scrolled = (winScroll / height) * 100;
+  document.getElementById("progressBar").style.width = scrolled + "%";
+};
+
+/* REVEAL EFFECT */
+function reveal(){
+  let reveals = document.querySelectorAll(".reveal");
+  for(let i=0;i<reveals.length;i++){
+    let windowHeight = window.innerHeight;
+    let elementTop = reveals[i].getBoundingClientRect().top;
+    let elementVisible = 100;
+    if(elementTop < windowHeight - elementVisible){
+      reveals[i].classList.add("active");
+    }
+  }
+}
+window.addEventListener("scroll", reveal);
+
+</script>
+
+</body>
+</html>
